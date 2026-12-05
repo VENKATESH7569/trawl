@@ -264,6 +264,12 @@ def test_step_limit():
         interp("1 [ dup 1 + swap drop ]", max_steps=10_000)
 
 
+def test_stuck_proof_finds_old_state_after_history_fills():
+    # Run beyond the history cap and then return to the original stack.
+    with pytest.raises(TrawlError, match="the tide is stuck"):
+        interp("0 1 [ drop 1 + dup 50002 = if drop 0 then 1 ]", max_steps=600_000)
+
+
 # An empty loop over a big stack is too big for the stuck proof and ran no steps, so it
 # hung forever instead of hitting the step limit (round 5 cold read).
 @pytest.mark.parametrize("src", ["1 " * 300 + "[ ]", "1 300 [ dup dup bury 1 - ] drop 1 [ ]"])
