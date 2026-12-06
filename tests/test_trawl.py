@@ -628,7 +628,7 @@ def test_old_tide_program_interpreter(prog):
 
 # ---------------------------------------------------------------- examples
 
-QUICK_EXAMPLES = ["hello", "whirlpools", "reef", "queens", "route", "pearls", "kaprekar", "amicable", "armstrong"]
+QUICK_EXAMPLES = ["hello", "whirlpools", "reef", "queens", "route", "pearls", "kaprekar", "amicable", "armstrong", "palprimes"]
 
 
 @needs_cc
@@ -1002,6 +1002,15 @@ def test_armstrong_example(engine):
     out = engine(ARMSTRONG.read_text(encoding="utf-8"), str(ARMSTRONG))
     want = [n for n in range(1, 100000) if n == sum(int(d) ** len(str(n)) for d in str(n))]
     assert want == [1, 2, 3, 4, 5, 6, 7, 8, 9, 153, 370, 371, 407, 1634, 8208, 9474, 54748, 92727, 93084]
+    assert out == " ".join(map(str, want)) + " \n"
+
+
+PALPRIMES = ROOT / "examples" / "palprimes.trawl"
+
+
+def test_palprimes_example(engine):
+    out = engine(PALPRIMES.read_text(encoding="utf-8"), str(PALPRIMES))
+    want = [2, 3, 5, 7, 11, 101, 131, 151, 181, 191, 313, 353, 373, 383, 727, 757, 787, 797, 919, 929]
     assert out == " ".join(map(str, want)) + " \n"
 
 
